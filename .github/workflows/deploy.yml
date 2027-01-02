@@ -1,5 +1,5 @@
 # Goes in the repository as .github/workflows/deploy.yml
-# Publishes bigbox-site.zip to GitHub Pages each time the zip is replaced.
+# Publishes bigbox-site.zip and its video parts (bigbox-site-video-1.zip, -2.zip) to GitHub Pages each time one is replaced.
 name: Publish website
 on:
   push:
@@ -23,8 +23,9 @@ jobs:
       - name: Unpack the site
         run: |
           mkdir site
-          unzip -q bigbox-site.zip -d site
+          for z in bigbox-site*.zip; do unzip -q "$z" -d site; done
           test -f site/index.html
+          test -f site/style.css
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
